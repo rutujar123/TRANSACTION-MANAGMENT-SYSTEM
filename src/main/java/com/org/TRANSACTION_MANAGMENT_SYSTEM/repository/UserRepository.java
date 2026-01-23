@@ -8,7 +8,7 @@ import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.User;
 
 public interface UserRepository extends JpaRepository<User, String> {
 
-    Optional<User> findByEmail(String email);
+	Optional<User> findByEmail(String email);
 
-    boolean existsByEmail(String email);
+	boolean existsByEmail(String email);
 }

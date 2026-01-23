@@ -4,19 +4,14 @@ import java.time.LocalDateTime;
 
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.enums.Role;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "users")
 public class User {
 
     @Id
-    @Column(name = "merchant_id", length = 50)
+    @Column(name = "merchant_id", nullable = false)
     private String merchantId;
 
     @Column(nullable = false)
@@ -25,7 +20,6 @@ public class User {
     @Column(nullable = false, unique = true)
     private String email;
 
-    @Column(length = 15)
     private String mobileNumber;
 
     @Column(nullable = false)
@@ -36,61 +30,25 @@ public class User {
 
     private LocalDateTime createdAt;
 
-    // ===== Getters & Setters =====
+    // getters & setters
+    public String getMerchantId() { return merchantId; }
+    public void setMerchantId(String merchantId) { this.merchantId = merchantId; }
 
-    public String getMerchantId() {
-        return merchantId;
-    }
+    public String getMerchantName() { return merchantName; }
+    public void setMerchantName(String merchantName) { this.merchantName = merchantName; }
 
-    public void setMerchantId(String merchantId) {
-        this.merchantId = merchantId;
-    }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public String getMerchantName() {
-        return merchantName;
-    }
+    public String getMobileNumber() { return mobileNumber; }
+    public void setMobileNumber(String mobileNumber) { this.mobileNumber = mobileNumber; }
 
-    public void setMerchantName(String merchantName) {
-        this.merchantName = merchantName;
-    }
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
 
-    public String getEmail() {
-        return email;
-    }
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
 
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getMobileNumber() {
-        return mobileNumber;
-    }
-
-    public void setMobileNumber(String mobileNumber) {
-        this.mobileNumber = mobileNumber;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public Role getRole() {
-        return role;
-    }
-
-    public void setRole(Role role) {
-        this.role = role;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
-    }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }
