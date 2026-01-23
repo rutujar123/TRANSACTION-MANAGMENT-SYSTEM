@@ -12,10 +12,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.BankStatus;
-import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.MovinoStatus;
-import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.QueryStatus;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.TransactionTicket;
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.enums.BankStatus;
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.enums.MovinoStatus;
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.enums.QueryStatus;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.repository.TransactionTicketRepository;
 
 @Service
@@ -63,8 +63,9 @@ public class TransactionTicketService {
 
         return repo.save(ticket);
     }
-    public List<TransactionTicket> getAllTickets() {
-        return repo.findAll();
+    public List<TransactionTicket> getTicketsByMerchant(String merchantId) {
+        return repo.findByMerchantId(merchantId);
     }
+
 
 }
