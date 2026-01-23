@@ -3,6 +3,10 @@ package com.org.TRANSACTION_MANAGMENT_SYSTEM.model;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.enums.BankStatus;
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.enums.MovinoStatus;
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.enums.QueryStatus;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.dto.LoginRequest;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.User;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.services.AuthService;
-
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/auth")
 public class AuthController {

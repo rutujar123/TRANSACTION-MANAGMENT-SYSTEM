@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.InputStreamResource;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,11 +17,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.MovinoStatus;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.TransactionTicket;
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.enums.MovinoStatus;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.services.ExcelExportService;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.services.TransactionTicketService;
 
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/merchant")
 public class TransactionTicketController {
@@ -53,20 +55,31 @@ public class TransactionTicketController {
         );
     }
 
-    @GetMapping("/tickets")
-    public ResponseEntity<List<TransactionTicket>> getAllTickets() {
-        return ResponseEntity.ok(service.getAllTickets());
+
+    // ✅ NEW – ONLY LOGGED / SPECIFIC MERCHANT TICKETS
+    @GetMapping("/tickets/by-merchant")
+    public ResponseEntity<List<TransactionTicket>> getTicketsByMerchant(
+            @RequestParam String merchantId) {
+
+        return ResponseEntity.ok(
+                service.getTicketsByMerchant(merchantId)
+        );
     }
 
     @GetMapping("/tickets/download")
-    public ResponseEntity<InputStreamResource> downloadTicketsExcel() throws Exception {
+    public ResponseEntity<InputStreamResource> downloadTicketsExcel(
+            @RequestParam String merchantId) throws Exception {
 
-        List<TransactionTicket> tickets = service.getAllTickets();
-        ByteArrayInputStream excel = excelService.exportTicketsToExcel(tickets);
+        List<TransactionTicket> tickets =
+                service.getTicketsByMerchant(merchantId);
+
+        ByteArrayInputStream excel =
+                excelService.exportTicketsToExcel(tickets);
 
         return ResponseEntity.ok()
                 .header("Content-Disposition", "attachment; filename=tickets.xlsx")
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
                 .body(new InputStreamResource(excel));
     }
+
 }
