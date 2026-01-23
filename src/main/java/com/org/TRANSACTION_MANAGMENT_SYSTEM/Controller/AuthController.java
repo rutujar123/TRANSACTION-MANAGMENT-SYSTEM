@@ -6,6 +6,7 @@ import com.org.TRANSACTION_MANAGMENT_SYSTEM.services.AuthService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {

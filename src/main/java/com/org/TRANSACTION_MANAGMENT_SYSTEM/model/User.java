@@ -13,7 +13,17 @@ public class User {
     @Column(nullable = false)
     private String email;
 
-    @Column(name = "mobile_number", nullable = false)
+    @Column(name = "merchant_name", nullable = false)
+    private String merchantName;   
+    public String getMerchantName() {
+		return merchantName;
+	}
+
+	public void setMerchantName(String merchantName) {
+		this.merchantName = merchantName;
+	}
+
+	@Column(name = "mobile_number", nullable = false)
     private String mobileNumber;
 
     @Column(nullable = false)
@@ -22,10 +32,11 @@ public class User {
     @Column(nullable = false)
     private String role;         // MERCHANT / SUPPORT
 
+    
     public String getMerchantId() {
         return merchantId;
     }
-
+    
     public void setMerchantId(String merchantId) {
         this.merchantId = merchantId;
     }

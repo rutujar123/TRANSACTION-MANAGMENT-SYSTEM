@@ -17,7 +17,7 @@ import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.enums.BankStatus;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.services.ExcelExportService;
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.services.SupportDashboardService;
 
-
+@CrossOrigin("*")
 @RestController
 @RequestMapping("/support")
 public class SupportController {

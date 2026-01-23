@@ -6,8 +6,18 @@ public class RegisterRequest {
     private String email;
     private String mobileNumber;
     private String password;
+    private String merchantName;
+    
 
-    public String getMerchantId() {
+    public String getMerchantName() {
+		return merchantName;
+	}
+
+	public void setMerchantName(String merchantName) {
+		this.merchantName = merchantName;
+	}
+
+	public String getMerchantId() {
         return merchantId;
     }
 

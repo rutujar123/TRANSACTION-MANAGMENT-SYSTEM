@@ -33,7 +33,8 @@ public class AuthService {
         user.setEmail(request.getEmail());
         user.setMobileNumber(request.getMobileNumber());
         user.setPassword(PasswordUtil.hashPassword(
-                request.getPassword()));                   // hashed
+                request.getPassword()));  
+        user.setMerchantName(request.getMerchantName());
         user.setRole("MERCHANT");                           // fixed
 
         userRepository.save(user);
