@@ -4,10 +4,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class TransactionManagmentSystemApplication {
+public class TransactionManagementSystemApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(TransactionManagmentSystemApplication.class, args);
-	}
-
+    public static void main(String[] args) {
+        SpringApplication.run(TransactionManagementSystemApplication.class, args);
+    }
 }

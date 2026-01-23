@@ -2,24 +2,21 @@ package com.org.TRANSACTION_MANAGMENT_SYSTEM.dto;
 
 public class LoginRequest {
 
-    private String email;
+    private String merchantId;
     private String password;
 
-    public LoginRequest() {
+    public String getMerchantId() {
+        return merchantId;
     }
-
-    public String getEmail() {
-        return email;
+ 
+    public void setMerchantId(String merchantId) {
+        this.merchantId = merchantId;
     }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
+ 
     public String getPassword() {
         return password;
     }
-
+ 
     public void setPassword(String password) {
         this.password = password;
     }

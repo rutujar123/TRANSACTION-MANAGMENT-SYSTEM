@@ -1,15 +1,13 @@
 package com.org.TRANSACTION_MANAGMENT_SYSTEM.Controller;
 
-import java.util.Map;
-
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.dto.LoginRequest;
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.dto.RegisterRequest;
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.services.AuthService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import com.org.TRANSACTION_MANAGMENT_SYSTEM.dto.LoginRequest;
-import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.User;
-import com.org.TRANSACTION_MANAGMENT_SYSTEM.services.AuthService;
-@CrossOrigin("*")
 @RestController
-@RequestMapping("/auth")
+@RequestMapping("/api/auth")
 public class AuthController {
 
     private final AuthService authService;
@@ -18,18 +16,13 @@ public class AuthController {
         this.authService = authService;
     }
 
-    // REGISTER (MERCHANT)
     @PostMapping("/register")
-    public String register(@RequestBody User user) {
-        return authService.registerMerchant(user);
+    public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
+        return ResponseEntity.ok(authService.register(request));
     }
 
-    // LOGIN (MERCHANT + SUPPORT)
     @PostMapping("/login")
-    public Map<String, Object> login(@RequestBody LoginRequest request) {
-        return authService.login(
-                request.getEmail(),
-                request.getPassword()
-        );
+    public ResponseEntity<String> login(@RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
     }
 }

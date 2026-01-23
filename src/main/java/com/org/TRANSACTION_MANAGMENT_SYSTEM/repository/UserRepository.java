@@ -1,14 +1,11 @@
 package com.org.TRANSACTION_MANAGMENT_SYSTEM.repository;
 
-import java.util.Optional;
-
+import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.org.TRANSACTION_MANAGMENT_SYSTEM.model.User;
+import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, String> {
 
-	Optional<User> findByEmail(String email);
-
-	boolean existsByEmail(String email);
+    Optional<User> findByMerchantId(String merchantId);
 }
