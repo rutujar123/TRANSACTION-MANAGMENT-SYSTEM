@@ -1,0 +1,128 @@
+.table-card {
+  margin-top: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.dashboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+/* Header */
+.dashboard-table thead {
+  background-color: #6bb68a;
+}
+
+.dashboard-table thead th {
+  padding: 14px;
+  color: #ffffff;
+  text-align: left;
+  font-weight: 600;
+}
+
+/* Body */
+.dashboard-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.dashboard-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Movino status colors */
+.movino-status.failed {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.movino-status.pending {
+  color: #d97706;
+  font-weight: 600;
+}
+
+.movino-status.expired {
+  color: #374151;
+  font-weight: 600;
+}
+
+.movino-status.success {
+  color: #15803d;
+  font-weight: 600;
+}
+
+/* Screenshot link */
+.view-link {
+  color: #2f855a;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.view-link:hover {
+  text-decoration: underline;
+}
+
+/* Bank status dropdown */
+.bank-status-select {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #b7dfc6;
+  background-color: #ffffff;
+  color: #2f855a;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* Movino status dropdown - same bracket style as Bank Status */
+.movino-status-select {
+  padding: 6px 10px;
+  border-radius: 8px;          /* same bracket shape */
+  border: 1px solid #b7dfc6;  /* same border as bank */
+  background-color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  color: #2f855a;            /* default green */
+}
+
+/* SUCCESS */
+.movino-status-select[value="SUCCESS"] {
+  color: #2f855a;
+  border-color: #b7dfc6;
+}
+
+/* FAILED */
+.movino-status-select[value="FAILED"] {
+  color: #dc2626;
+  border-color: #f5b5b0;
+}
+
+/* PENDING */
+.movino-status-select[value="PENDING"] {
+  color: #d97706;
+  border-color: #ffeaa7;
+}
+
+/* EXPIRED */
+.movino-status-select[value="EXPIRED"] {
+  color: #374151;
+  border-color: #d1d5db;
+}
+
+/* =========================
+   MOBILE TABLE SCROLL
+========================= */
+@media (max-width: 768px) {
+  .table-card {
+    overflow-x: auto;        
+  }
+
+  .dashboard-table {
+    min-width: 900px;        
+  }
+}

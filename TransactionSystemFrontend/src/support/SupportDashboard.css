@@ -1,0 +1,67 @@
+.support-dashboard {
+  min-height: 100vh;
+  background-color: #f5f7fb;
+}
+
+/* main content area */
+.dashboard-body {
+  padding: 32px;
+}
+
+/* white card */
+.dashboard-card {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* empty state text */
+.dashboard-empty {
+  text-align: center;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+/* =======================
+   MOBILE
+======================= */
+@media (max-width: 600px) {
+  .dashboard-body {
+    padding: 16px;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+
+  .dashboard-empty {
+    font-size: 14px;
+  }
+}
+
+/* =======================
+   TABLET
+======================= */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .dashboard-body {
+    padding: 24px;
+  }
+
+  .dashboard-card {
+    padding: 28px;
+  }
+}
+
+/* =======================
+   LAPTOP
+======================= */
+@media (min-width: 1025px) {
+  .dashboard-body {
+    padding: 32px;
+  }
+
+  .dashboard-card {
+    padding: 40px;
+  }
+}

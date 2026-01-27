@@ -1,0 +1,125 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.auth-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2f38, #123c44);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.auth-card {
+  background: #fff;
+  max-width: 400px;
+  width: 100%;
+  padding: 34px 32px;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(0,0,0,0.25);
+  animation: fade 0.6s ease;
+}
+.auth-card h2,
+.auth-subtitle {
+  text-align: center;
+}
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-logo {
+  width: 80px;
+  margin: 0 auto 12px auto;
+  display: block;
+}
+
+
+h2 {
+  color: #0f2f38;
+  font-weight: 600;
+}
+
+.auth-subtitle {
+  color: #6b8b92;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.field {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.field input {
+  width: 100%;
+  padding: 14px 40px 14px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cfd8dc;
+  outline: none;
+}
+
+.field label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: #607d84;
+  background: #fff;
+  padding: 0 4px;
+  transition: 0.2s;
+}
+
+.field input:focus + label,
+.field input:not(:placeholder-shown) + label {
+  top: -8px;
+  font-size: 11px;
+  color: #3f9c95;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6b8b92;
+}
+
+button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 13px;
+  background: linear-gradient(135deg, #3f9c95, #4f7cff);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-footer {
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.auth-footer {
+  margin-top: 18px;
+  font-size: 14px;
+  text-align: center;
+}
+.auth-footer a {
+  font-weight: 600;
+}
+
+.error {
+  font-size: 12px;
+  color: #d64545;
+  margin-top: -12px;
+  margin-bottom: 10px;
+}

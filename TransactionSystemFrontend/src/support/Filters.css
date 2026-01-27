@@ -1,0 +1,115 @@
+/* =========================
+   COMPACT FILTER BAR
+========================= */
+
+.filters-bar {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;          
+  margin: 0 auto 22px;
+  max-width: 100%;
+  border: 1px solid #e5e7eb;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* =========================
+   LEFT INPUTS
+========================= */
+
+.filters-left {
+  display: flex;
+  gap: 14px;
+  flex: 1;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-item label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.filter-item input {
+  height: 38px;               
+  min-width: 180px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+}
+
+.filter-item input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* =========================
+   RIGHT ACTIONS
+========================= */
+
+.filters-right {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-reset {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #c7d2fe;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-reset:hover {
+  background: #eef2ff;
+}
+
+.btn-download {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background: #2563eb;
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-download:hover {
+  filter: brightness(0.95);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .filters-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters-left {
+    flex-direction: column;
+  }
+
+  .filters-right {
+    justify-content: flex-end;
+  }
+}
