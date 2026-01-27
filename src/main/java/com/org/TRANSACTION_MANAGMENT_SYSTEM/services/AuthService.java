@@ -1,3 +1,4 @@
+
 package com.org.TRANSACTION_MANAGMENT_SYSTEM.services;
 
 import com.org.TRANSACTION_MANAGMENT_SYSTEM.dto.LoginRequest;
@@ -56,3 +57,4 @@ public class AuthService {
         return "Login successful as " + user.getRole();
     }
 }
+
